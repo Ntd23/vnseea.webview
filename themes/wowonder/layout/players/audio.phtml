@@ -1,0 +1,34 @@
+<?php $rand = rand(0000,9999); ?>
+<?php
+$audio_file = $wo['media']['filename'];
+$audio_extension = strtolower(pathinfo(parse_url($audio_file, PHP_URL_PATH), PATHINFO_EXTENSION));
+$audio_mime_types = array(
+    'wav' => 'audio/wav',
+    'mp3' => 'audio/mpeg',
+    'mpeg' => 'audio/mpeg',
+    'm4a' => 'audio/mp4',
+    'aac' => 'audio/aac',
+    'ogg' => 'audio/ogg',
+    'oga' => 'audio/ogg',
+    'webm' => 'audio/webm'
+);
+$audio_mime_type = isset($audio_mime_types[$audio_extension]) ? $audio_mime_types[$audio_extension] : 'audio/mpeg';
+?>
+<div id="audio_p_<?php echo($rand); ?>">
+    <audio crossorigin preload="none">
+        <source src="<?php echo $audio_file;?>" type="<?php echo $audio_mime_type;?>">
+    </audio>
+</div>
+    
+<style>
+.mejs-container {
+	width: 100% !important;
+	margin-left: auto;
+    margin-right: auto;
+}
+</style>
+<script>
+    $(function() {
+        new GreenAudioPlayer('#audio_p_<?php echo($rand); ?>', { showTooltips: true, showDownloadButton: false, enableKeystrokes: true });
+    });
+</script>
